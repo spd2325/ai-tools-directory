@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEURAL — AI Tools Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080b10;
+    --surface: #0e1219;
+    --card: #111620;
+    --card-hover: #161c28;
+    --border: #1e2638;
+    --border-bright: #2d3a52;
+    --text-primary: #e8edf5;
+    --text-secondary: #7a8aa5;
+    --text-muted: #3d4f68;
+    --accent: #4fffb0;
+    --accent-dim: #1a4033;
+    --accent2: #ff6b6b;
+    --accent3: #6b9fff;
+    --accent4: #ffb86b;
+    --accent5: #c96bff;
+    --accent6: #6bfff5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* --- GRID NOISE OVERLAY --- */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(78,255,176,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(78,255,176,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* --- HEADER --- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,11,16,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--text-muted); font-weight: 400; }
+
+  nav { display: flex; gap: 28px; align-items: center; }
+
+  nav a {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  .submit-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .submit-btn:hover { background: #fff; }
+
+  /* --- HERO --- */
+  .hero {
+    position: relative;
+    padding: 100px 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 820px;
+  }
+
+  .hero h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-top: 32px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 460px;
+  }
+
+  .hero-stats {
+    margin-top: 56px;
+    display: flex; gap: 48px;
+  }
+
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* --- SEARCH BAR --- */
+  .search-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 60px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .search-wrap {
+    position: relative;
+    max-width: 680px;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    color: var(--text-primary);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    padding: 18px 60px 18px 24px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-wrap input::placeholder { color: var(--text-muted); }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,255,176,0.08);
+  }
+
+  .search-icon {
+    position: absolute; right: 20px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 1rem;
+  }
+
+  /* --- FILTER PILLS --- */
+  .filter-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 48px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .filter-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    padding: 7px 16px;
+    border: 1px solid var(--border-bright);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-weight: 500;
+  }
+
+  /* --- TOOLS GRID --- */
+  .tools-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 100px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .result-count {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+  .result-count span { color: var(--accent); }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  /* --- TOOL CARD --- */
+  .tool-card {
+    background: var(--card);
+    padding: 28px;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .tool-card:hover { background: var(--card-hover); }
+
+  .tool-card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.25s ease;
+  }
+  .tool-card:hover::after { height: 100%; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tool-icon {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    flex-shrink: 0;
+  }
+
+  .card-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+  .badge {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .badge-free { border-color: rgba(79,255,176,0.35); color: var(--accent); }
+  .badge-paid { border-color: rgba(255,107,107,0.35); color: var(--accent2); }
+  .badge-freemium { border-color: rgba(255,184,107,0.35); color: var(--accent4); }
+  .badge-new { background: var(--accent); border-color: var(--accent); color: #000; }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .tool-tagline {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .tool-tags {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-top: auto;
+  }
+
+  .tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+
+  .tool-category {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .cat-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  .card-arrow {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .tool-card:hover .card-arrow { color: var(--accent); transform: translateX(4px); }
+
+  /* --- NO RESULTS --- */
+  .no-results {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-muted);
+    display: none;
+    grid-column: 1/-1;
+    background: var(--card);
+  }
+
+  .no-results-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .no-results p { font-size: 0.8rem; line-height: 1.8; }
+
+  /* --- FOOTER --- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .footer-left strong { color: var(--accent); font-weight: 400; }
+
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* --- FEATURED STRIP --- */
+  .featured-strip {
+    background: var(--accent-dim);
+    border-top: 1px solid rgba(79,255,176,0.2);
+    border-bottom: 1px solid rgba(79,255,176,0.2);
+    padding: 12px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .strip-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .strip-scroll {
+    display: flex; gap: 32px;
+    animation: scrollx 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes scrollx {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .strip-item {
+    font-size: 0.72rem;
+    color: rgba(79,255,176,0.6);
+    display: flex; gap: 8px; align-items: center;
+  }
+  .strip-item::before { content: '↗'; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    nav { display: none; }
+    .hero { padding: 60px 20px 40px; }
+    .hero h1 { font-size: 2.8rem; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .search-section, .filter-section, .tools-section { padding-left: 20px; padding-right: 20px; }
+    .tools-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">NEURAL<span>.directory</span></a>
+  <nav>
+    <a href="#">Browse</a>
+    <a href="#">Categories</a>
+    <a href="#">New Tools</a>
+    <a href="#">Collections</a>
+    <a href="#">Blog</a>
+  </nav>
+  <button class="submit-btn">Submit Tool</button>
+</header>
+
+<!-- FEATURED STRIP -->
+<div class="featured-strip">
+  <span class="strip-label">Featured</span>
+  <div class="strip-scroll" id="stripScroll">
+    <!-- JS fills this -->
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Curated AI Intelligence</div>
+  <h1>Discover the <em>tools</em><br>shaping tomorrow</h1>
+  <p class="hero-sub">A meticulously curated directory of the most powerful AI tools across every category — research, writing, code, design, video, and beyond.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num" id="totalCount">0</span>
+      <span class="stat-label">Tools Listed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">12</span>
+      <span class="stat-label">Categories</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">Daily</span>
+      <span class="stat-label">Updated</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search tools, categories, use cases...">
+    <span class="search-icon">⌕</span>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<section class="filter-section">
+  <div class="filter-label">Filter by category</div>
+  <div class="pills" id="pillContainer"></div>
+</section>
+
+<!-- TOOLS GRID -->
+<section class="tools-section">
+  <div class="section-header">
+    <span class="section-title">All Tools</span>
+    <span class="result-count"><span id="visibleCount">0</span> results</span>
+  </div>
+  <div class="tools-grid" id="toolsGrid">
+    <div class="no-results" id="noResults">
+      <div class="no-results-icon">◌</div>
+      <p>No tools found matching your query.<br>Try a different search term or filter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>NEURAL.directory</strong><br>
+    The definitive AI tools index. Updated daily.
+  </div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">API</a>
+    <a href="#">Newsletter</a>
+    <a href="#">Twitter</a>
+  </div>
+</footer>
+
+<script>
+const TOOLS = [
+  // Writing & Content
+  { id:1,  name:"ChatGPT",      icon:"💬", cat:"Writing",    pricing:"freemium", isNew:false, tagline:"The world's most popular AI chatbot for writing, Q&A, brainstorming, and creative work.",  tags:["chatbot","content","assistant"], url:"#" },
+  { id:2,  name:"Claude",       icon:"🧠", cat:"Writing",    pricing:"freemium", isNew:false, tagline:"Anthropic's safety-focused AI assistant with exceptional reasoning and long-context analysis.", tags:["reasoning","safety","analysis"], url:"#" },
+  { id:3,  name:"Jasper AI",    icon:"✍️", cat:"Writing",    pricing:"paid",     isNew:false, tagline:"AI content platform for marketing teams — blogs, ads, social, and brand voice at scale.",    tags:["marketing","copy","SEO"], url:"#" },
+  { id:4,  name:"Copy.ai",      icon:"📋", cat:"Writing",    pricing:"freemium", isNew:false, tagline:"Generate high-converting marketing copy, emails, and sales content in seconds.",               tags:["copywriting","marketing"], url:"#" },
+  { id:5,  name:"Notion AI",    icon:"📓", cat:"Writing",    pricing:"paid",     isNew:false, tagline:"AI built into Notion for summarizing notes, drafting docs, and action items.",                tags:["notes","productivity"], url:"#" },
+
+  // Code
+  { id:6,  name:"GitHub Copilot", icon:"🖥️", cat:"Coding",  pricing:"paid",    isNew:false, tagline:"AI pair programmer by GitHub — autocomplete, explain, refactor and generate code in your IDE.", tags:["autocomplete","IDE","developer"], url:"#" },
+  { id:7,  name:"Cursor",        icon:"⌨️", cat:"Coding",    pricing:"freemium",isNew:true,  tagline:"AI-first code editor built on VS Code with chat, tab completion, and codebase understanding.",  tags:["editor","VS Code","dev"], url:"#" },
+  { id:8,  name:"Replit AI",     icon:"🔄", cat:"Coding",    pricing:"freemium",isNew:false, tagline:"Build, run, and deploy full-stack apps in the browser with AI assistance from Replit.",         tags:["cloud","deployment","beginner"], url:"#" },
+  { id:9,  name:"Tabnine",       icon:"🔮", cat:"Coding",    pricing:"freemium",isNew:false, tagline:"AI code completion that learns your codebase and coding style. Privacy-first, runs locally.",   tags:["autocomplete","privacy"], url:"#" },
+  { id:10, name:"Codeium",       icon:"⚡", cat:"Coding",    pricing:"free",    isNew:false, tagline:"Free AI coding assistant with 70+ language support and IDE integrations.",                      tags:["free","autocomplete","multi-lang"], url:"#" },
+
+  // Image
+  { id:11, name:"Midjourney",    icon:"🎨", cat:"Image",     pricing:"paid",    isNew:false, tagline:"Create breathtaking AI art via Discord prompts. The gold standard for creative image generation.", tags:["art","generation","design"], url:"#" },
+  { id:12, name:"DALL·E 3",      icon:"🖼️", cat:"Image",    pricing:"freemium",isNew:false, tagline:"OpenAI's flagship image model — photorealistic to artistic, integrated with ChatGPT.",          tags:["OpenAI","generation","photorealistic"], url:"#" },
+  { id:13, name:"Stable Diffusion",icon:"🌊",cat:"Image",    pricing:"free",    isNew:false, tagline:"Open-source image model you can run locally or on cloud. Infinite customization potential.",    tags:["open-source","local","custom"], url:"#" },
+  { id:14, name:"Adobe Firefly", icon:"🦋", cat:"Image",    pricing:"freemium",isNew:false, tagline:"Adobe's generative AI for images, vectors, and video — trained on licensed content.",           tags:["Adobe","commercial","vectors"], url:"#" },
+  { id:15, name:"Leonardo AI",   icon:"🎭", cat:"Image",     pricing:"freemium",isNew:true,  tagline:"Fine-tuned AI image generation with asset consistency, ideal for game developers and creators.", tags:["game","consistency","assets"], url:"#" },
+
+  // Video
+  { id:16, name:"RunwayML",      icon:"🎬", cat:"Video",     pricing:"freemium",isNew:false, tagline:"Professional AI video tools — generate, edit, remove backgrounds, and apply visual effects.",   tags:["editing","generation","vfx"], url:"#" },
+  { id:17, name:"Sora",          icon:"🌀", cat:"Video",     pricing:"paid",    isNew:true,  tagline:"OpenAI's text-to-video model generating realistic, cinematic video from text descriptions.",    tags:["text-to-video","OpenAI","cinematic"], url:"#" },
+  { id:18, name:"HeyGen",        icon:"👤", cat:"Video",     pricing:"freemium",isNew:false, tagline:"Create AI spokesperson videos with realistic avatars and multi-language voiceover.",             tags:["avatar","voiceover","marketing"], url:"#" },
+  { id:19, name:"Descript",      icon:"📹", cat:"Video",     pricing:"freemium",isNew:false, tagline:"Edit video by editing text transcripts. Remove filler words with one click.",                   tags:["transcription","editing","podcasts"], url:"#" },
+
+  // Audio & Voice
+  { id:20, name:"ElevenLabs",    icon:"🎙️", cat:"Audio",    pricing:"freemium",isNew:false, tagline:"Hyper-realistic AI voice cloning and text-to-speech in 29 languages.",                         tags:["voice","TTS","cloning"], url:"#" },
+  { id:21, name:"Murf AI",       icon:"🔊", cat:"Audio",     pricing:"freemium",isNew:false, tagline:"Studio-quality AI voices for voiceovers, presentations, and e-learning content.",               tags:["voiceover","eLearning","studio"], url:"#" },
+  { id:22, name:"Suno AI",       icon:"🎵", cat:"Audio",     pricing:"freemium",isNew:true,  tagline:"Generate complete songs with lyrics, melody, and vocals from a text prompt.",                   tags:["music","generation","lyrics"], url:"#" },
+  { id:23, name:"Udio",          icon:"🎶", cat:"Audio",     pricing:"freemium",isNew:true,  tagline:"AI music generator focused on production quality and genre diversity.",                          tags:["music","production","genre"], url:"#" },
+
+  // Research & Data
+  { id:24, name:"Perplexity AI", icon:"🔍", cat:"Research",  pricing:"freemium",isNew:false, tagline:"AI-powered search engine with real-time web access, citations, and follow-up questions.",       tags:["search","citations","real-time"], url:"#" },
+  { id:25, name:"Elicit",        icon:"📊", cat:"Research",  pricing:"freemium",isNew:false, tagline:"AI research assistant that helps extract and synthesize findings from academic papers.",          tags:["academic","papers","synthesis"], url:"#" },
+  { id:26, name:"Julius AI",     icon:"📈", cat:"Research",  pricing:"freemium",isNew:false, tagline:"Upload data files and ask questions in plain English. Instant charts, analysis, and insights.",  tags:["data","analysis","charts"], url:"#" },
+  { id:27, name:"Consensus",     icon:"🤝", cat:"Research",  pricing:"freemium",isNew:false, tagline:"Find scientific consensus from 200M+ research papers using AI-powered semantic search.",         tags:["science","papers","consensus"], url:"#" },
+
+  // Productivity
+  { id:28, name:"Zapier AI",     icon:"⚙️", cat:"Productivity",pricing:"freemium",isNew:false,tagline:"Build AI workflows that connect 6,000+ apps without writing a single line of code.",           tags:["automation","workflows","no-code"], url:"#" },
+  { id:29, name:"Otter.ai",      icon:"🦦", cat:"Productivity",pricing:"freemium",isNew:false,tagline:"Real-time AI meeting transcription, notes, and action item extraction for every call.",        tags:["meetings","transcription","notes"], url:"#" },
+  { id:30, name:"Reclaim AI",    icon:"📅", cat:"Productivity",pricing:"freemium",isNew:false,tagline:"AI calendar assistant that auto-schedules tasks, habits, and meetings around your priorities.",  tags:["calendar","scheduling","habits"], url:"#" },
+
+  // Design
+  { id:31, name:"Canva AI",      icon:"🎨", cat:"Design",    pricing:"freemium",isNew:false, tagline:"Magic Studio in Canva — generate images, text, presentations, and video with AI.",              tags:["design","presentations","easy"], url:"#" },
+  { id:32, name:"Figma AI",      icon:"✏️", cat:"Design",    pricing:"freemium",isNew:true,  tagline:"AI features in Figma — auto-layout, generate designs from prompts, and prototype faster.",     tags:["UI","prototyping","UX"], url:"#" },
+  { id:33, name:"Uizard",        icon:"📱", cat:"Design",    pricing:"freemium",isNew:false, tagline:"Turn sketches or screenshots into editable UI designs instantly with AI.",                      tags:["wireframe","UI","mockup"], url:"#" },
+
+  // Business & Analytics
+  { id:34, name:"Salesforce Einstein",icon:"☁️",cat:"Business",pricing:"paid", isNew:false, tagline:"AI embedded across the Salesforce CRM platform for predictions, automation, and insights.",     tags:["CRM","enterprise","analytics"], url:"#" },
+  { id:35, name:"Tableau AI",    icon:"📉", cat:"Business",  pricing:"paid",    isNew:false, tagline:"Augmented analytics inside Tableau for natural language queries and auto-generated insights.",   tags:["BI","visualization","analytics"], url:"#" },
+
+  // Chat & Assistants
+  { id:36, name:"Gemini",        icon:"♊", cat:"Assistant",  pricing:"freemium",isNew:false, tagline:"Google's multimodal AI assistant — integrated with Google Workspace and capable across tasks.",  tags:["Google","multimodal","workspace"], url:"#" },
+  { id:37, name:"Grok",          icon:"🚀", cat:"Assistant",  pricing:"freemium",isNew:true,  tagline:"xAI's witty, real-time AI assistant with access to live Twitter/X data and web search.",       tags:["xAI","real-time","X"], url:"#" },
+  { id:38, name:"Pi",            icon:"🔢", cat:"Assistant",  pricing:"free",    isNew:false, tagline:"Inflection AI's empathetic personal AI — great for conversation, reflection, and coaching.",    tags:["empathetic","personal","coaching"], url:"#" },
+];
+
+const CATEGORIES = ["All", ...new Set(TOOLS.map(t => t.cat))];
+
+const CAT_COLORS = {
+  Writing:"#4fffb0", Coding:"#6b9fff", Image:"#c96bff",
+  Video:"#ff6b6b", Audio:"#ffb86b", Research:"#6bfff5",
+  Productivity:"#ff9fff", Design:"#fff06b", Business:"#ff8c6b",
+  Assistant:"#a0ff6b"
+};
+
+let activeFilter = "All";
+let searchQuery = "";
+
+// Build pills
+const pillContainer = document.getElementById('pillContainer');
+CATEGORIES.forEach(cat => {
+  const btn = document.createElement('button');
+  btn.className = 'pill' + (cat === 'All' ? ' active' : '');
+  btn.textContent = cat;
+  btn.onclick = () => {
+    activeFilter = cat;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderTools();
+  };
+  pillContainer.appendChild(btn);
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value.toLowerCase();
+  renderTools();
+});
+
+// Strip
+const featured = TOOLS.filter(t => t.isNew || t.pricing === 'free').slice(0, 10);
+const stripScroll = document.getElementById('stripScroll');
+const makeStrip = () => featured.map(t => `<span class="strip-item">${t.name}</span>`).join('');
+stripScroll.innerHTML = makeStrip() + makeStrip(); // duplicate for seamless loop
+
+// Animate count
+function animateCount(el, target, duration = 800) {
+  let start = 0;
+  const step = Math.ceil(target / (duration / 16));
+  const interval = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = start;
+    if (start >= target) clearInterval(interval);
+  }, 16);
+}
+animateCount(document.getElementById('totalCount'), TOOLS.length);
+
+function renderTools() {
+  const grid = document.getElementById('toolsGrid');
+  const noResults = document.getElementById('noResults');
+
+  const filtered = TOOLS.filter(t => {
+    const matchCat = activeFilter === 'All' || t.cat === activeFilter;
+    const matchSearch = !searchQuery || 
+      t.name.toLowerCase().includes(searchQuery) ||
+      t.tagline.toLowerCase().includes(searchQuery) ||
+      t.tags.some(tag => tag.toLowerCase().includes(searchQuery)) ||
+      t.cat.toLowerCase().includes(searchQuery);
+    return matchCat && matchSearch;
+  });
+
+  // Clear existing cards
+  grid.querySelectorAll('.tool-card').forEach(c => c.remove());
+  noResults.style.display = 'none';
+
+  document.getElementById('visibleCount').textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    noResults.style.display = 'block';
+    return;
+  }
+
+  filtered.forEach((tool, i) => {
+    const card = document.createElement('div');
+    card.className = 'tool-card';
+    card.style.animationDelay = `${i * 0.04}s`;
+
+    const badgeHTML = [
+      tool.isNew ? '<span class="badge badge-new">New</span>' : '',
+      `<span class="badge badge-${tool.pricing}">${tool.pricing.charAt(0).toUpperCase()+tool.pricing.slice(1)}</span>`
+    ].join('');
+
+    const tagsHTML = tool.tags.map(t => `<span class="tag">#${t}</span>`).join('');
+    const catColor = CAT_COLORS[tool.cat] || '#7a8aa5';
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="tool-icon">${tool.icon}</div>
+        <div class="card-badges">${badgeHTML}</div>
+      </div>
+      <div>
+        <div class="tool-name">${tool.name}</div>
+      </div>
+      <div class="tool-tagline">${tool.tagline}</div>
+      <div class="tool-tags">${tagsHTML}</div>
+      <div class="card-footer">
+        <div class="tool-category">
+          <span class="cat-dot" style="background:${catColor}"></span>
+          ${tool.cat}
+        </div>
+        <span class="card-arrow">→</span>
+      </div>
+    `;
+
+    card.onclick = () => window.open(tool.url, '_blank');
+    grid.appendChild(card);
+  });
+}
+
+renderTools();
+</script>
+</body>
+</html>
